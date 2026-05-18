@@ -8,7 +8,10 @@ dotenv.config();
 
 const app = express();
 
-app.use(cors());
+app.use(cors({
+  origin: '*',
+  credentials: false
+}));
 app.use(express.json());
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
@@ -22,7 +25,7 @@ app.use('/api/prescriptions', require('./routes/prescriptions'));
 app.get('/', (req, res) => res.json({ message: 'Pharmacy API Running' }));
 
 mongoose
-  .connect(process.env.MONGO_URI)
+  .connect(process.env.MONGODB_URI)  // ← change MONGO_URI to MONGODB_URI
   .then(() => {
     console.log('MongoDB connected');
     app.listen(process.env.PORT, () =>
