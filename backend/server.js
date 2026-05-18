@@ -8,10 +8,7 @@ dotenv.config();
 
 const app = express();
 
-app.use(cors({
-  origin: '*',
-  credentials: false
-}));
+app.use(cors());
 app.use(express.json());
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
